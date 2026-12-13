@@ -10,22 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
 
-    <!-- ============================================================
-    SECTION LA FONDATRICE
-    ============================================================ -->
-    <section style="padding:80px 0; background:#fff;">
-        <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:56px;">
-            <img src="https://res.cloudinary.com/dgvymqch7/image/upload/v1797204148/WhatsApp_Image_2026-12-13_at_23.22.04_kmeqsz.jpg" alt="Fatou Diallo, fondatrice de Femme Impact &amp; Droit" style="flex:0 1 380px; width:100%; max-width:380px; aspect-ratio:4/5; object-fit:cover; object-position:top; border-radius:32px; box-shadow:0 12px 40px rgba(0,0,0,0.06);" />
-            <div style="flex:1 1 320px; max-width:640px;">
-                <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,5vw,42px); margin-bottom:8px;">La fondatrice</h2>
-                <p style="color:var(--primary); font-weight:600; font-size:20px; margin-bottom:24px;">Fatou Diallo</p>
-                <p style="color:var(--text-secondary); font-size:19px; line-height:1.8; margin-bottom:18px;">Femme Impact &amp; Droit a été fondée par Fatou Diallo, femme d'affaires engagée pour les droits humains, et plus particulièrement pour la protection des droits des femmes.</p>
-                <p style="color:var(--text-secondary); font-size:19px; line-height:1.8; margin-bottom:18px;">Formée au droit à l'Université Cheikh Anta Diop de Dakar, elle a ensuite poursuivi ses études en France. De ce parcours est née une conviction : connaître ses droits est la première condition pour les faire respecter.</p>
-                <p style="color:var(--text-secondary); font-size:19px; line-height:1.8; margin-bottom:18px;">À travers l'association, elle œuvre pour rendre le droit accessible à toutes les femmes. Elle est appuyée dans cette mission par des associés qui partagent la même vision.</p>
-            </div>
-        </div>
-    </section>
-
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
@@ -326,6 +310,62 @@
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
             aspect-ratio: 4/3;
             object-fit: cover;
+        }
+
+        /* ============================================================
+           SECTION LA FONDATRICE (encart discret)
+           ============================================================ */
+        .section-founder {
+            padding: 0 0 60px;
+            background: var(--bg-main);
+        }
+
+        .founder-card {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 28px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+        }
+
+        .founder-card .founder-photo {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .founder-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .founder-card .founder-role {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .founder-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .founder-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 20px;
+            }
         }
 
         /* ============================================================
@@ -930,6 +970,22 @@
                 </div>
                 <div class="about-image">
                     <img src="https://res.cloudinary.com/dgvymqch7/image/upload/v1783198192/WhatsApp_Image_2026-07-04_at_20.40.56_p6bwrc.jpg" alt="Notre équipe" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SECTION LA FONDATRICE
+    ============================================================ -->
+    <section class="section-founder">
+        <div class="container">
+            <div class="founder-card">
+                <img class="founder-photo" src="https://res.cloudinary.com/dgvymqch7/image/upload/v1797204148/WhatsApp_Image_2026-12-13_at_23.22.04_kmeqsz.jpg" alt="Fatou Diallo, fondatrice de Femme Impact &amp; Droit" />
+                <div>
+                    <h3>Fatou Diallo</h3>
+                    <div class="founder-role">Fondatrice</div>
+                    <p>Femme d'affaires engagée pour les droits humains, et plus particulièrement pour la protection des droits des femmes, Fatou Diallo a créé Femme Impact &amp; Droit. Formée au droit à l'Université Cheikh Anta Diop de Dakar, elle a ensuite poursuivi ses études en France. Elle est appuyée par des associés qui partagent la même vision.</p>
                 </div>
             </div>
         </div>
