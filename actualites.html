@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Femme Impact &amp; Droit – Actualités</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #8E1438;
+            --primary-hover: #74112F;
+            --secondary: #B07A61;
+            --text-primary: #3A1F25;
+            --text-secondary: #7C6661;
+            --bg-main: #F7F1EE;
+            --bg-card: #FFFFFF;
+            --border-light: #E8D8D1;
+            --badge-bg: #F2DFD8;
+            --header-height: 95px;
+            --max-width: 1280px;
+            --radius-card: 28px;
+            --radius-btn: 999px;
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-primary); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 32px; }
+
+        /* HEADER */
+        .header { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height); background: #FCF9F8; border-bottom: 1px solid var(--border-light); z-index: 1000; display: flex; align-items: center; transition: box-shadow 0.3s ease; }
+        .header.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+        .header .container { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; }
+        .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .logo img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; white-space: nowrap; }
+        .logo-text span { color: var(--primary); font-weight: 600; }
+        .nav-menu { display: flex; align-items: center; gap: 40px; list-style: none; }
+        .nav-menu a { font-size: 20px; color: var(--text-secondary); position: relative; transition: color 0.3s ease; }
+        .nav-menu a:hover { color: var(--primary); }
+        .nav-menu a.active { color: var(--primary); font-weight: 600; }
+        .nav-menu a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--primary); }
+        .btn-contact-header { background: var(--primary); color: #fff; padding: 14px 32px; border-radius: var(--radius-btn); font-size: 18px; font-weight: 600; white-space: nowrap; transition: background 0.3s ease; }
+        .btn-contact-header:hover { background: var(--primary-hover); }
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: transparent; border: none; padding: 6px; }
+        .hamburger span { display: block; width: 28px; height: 2px; background: var(--text-primary); transition: 0.3s ease; }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+        /* BANNIÈRE */
+        .page-header { padding: calc(var(--header-height) + 50px) 0 50px; background: #fff; border-bottom: 1px solid var(--border-light); text-align: center; }
+        .badge-hero { display: inline-block; padding: 10px 24px; border: 1px solid #DCC4BA; border-radius: var(--radius-btn); font-size: 13px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--secondary); margin-bottom: 24px; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .page-header h1 { font-size: 58px; font-weight: 500; margin-bottom: 16px; }
+        .page-header p { font-size: 20px; color: var(--text-secondary); max-width: 820px; margin: 0 auto; line-height: 1.8; }
+
+        /* SECTIONS */
+        .section { padding: 80px 0; }
+        .section.white { background: #fff; }
+        .section-title { font-size: 42px; font-weight: 500; text-align: center; margin-bottom: 50px; line-height: 1.25; }
+
+        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .news-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .news-card .photo { width: 100%; height: 300px; object-fit: contain; background: var(--badge-bg); }
+        .news-card .photo-icon { height: 300px; background: var(--badge-bg); display: flex; align-items: center; justify-content: center; font-size: 56px; color: var(--primary); }
+        .news-card .content { padding: 28px; }
+        .news-card h3 { font-size: 23px; margin-bottom: 14px; line-height: 1.3; }
+        .news-card p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; }
+
+        .feature { max-width: 900px; margin: 0 auto; text-align: center; }
+        .feature .icon { width: 72px; height: 72px; background: var(--badge-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 30px; color: var(--primary); }
+        .feature .section-title { margin-bottom: 20px; }
+        .feature p { font-size: 19px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 30px; }
+
+        .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .text-card { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-card); padding: 40px 32px; }
+        .text-card i { font-size: 30px; color: var(--primary); margin-bottom: 18px; }
+        .text-card h3 { font-size: 26px; margin-bottom: 14px; }
+        .text-card p { color: var(--text-secondary); font-size: 17px; line-height: 1.8; }
+
+        .btn-doc { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 36px; background: var(--primary); color: #fff; border-radius: var(--radius-btn); font-size: 18px; font-weight: 600; transition: background 0.3s ease, transform 0.2s ease; }
+        .btn-doc:hover { background: var(--primary-hover); transform: scale(1.02); }
+
+        .newsletter { background: #F2E6E2; border: 1px solid var(--border-light); border-radius: 32px; padding: 60px; }
+
+        /* FOOTER */
+        .footer { background: #1C1115; color: #CBC1BD; padding: 60px 0 30px; border-top: 3px solid var(--primary); }
+        .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .footer-col { flex: 1 1 200px; }
+        .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 500; color: #fff; margin-bottom: 16px; }
+        .footer-col p, .footer-col li { font-size: 16px; line-height: 1.8; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 8px; }
+        .footer-col li i { width: 24px; color: var(--secondary); }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom { width: 100%; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 15px; color: #A09691; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .actions-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-menu { gap: 22px; }
+            .nav-menu a { font-size: 17px; }
+            .btn-contact-header { padding: 12px 20px; font-size: 16px; }
+        }
+
+        @media (max-width: 860px) {
+            :root { --header-height: 72px; }
+            .nav-menu { position: fixed; top: var(--header-height); left: 0; width: 100%; background: #FCF9F8; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 24px 40px; border-bottom: 1px solid var(--border-light); transform: translateY(-150%); visibility: hidden; transition: transform 0.4s ease, visibility 0.4s; }
+            .nav-menu.open { transform: translateY(0); visibility: visible; }
+            .nav-menu a { font-size: 20px; width: 100%; }
+            .btn-contact-header { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 24px; }
+            .logo img { width: 44px; height: 44px; }
+            .logo-text { font-size: 18px; }
+            .page-header h1 { font-size: 36px; }
+            .page-header p { font-size: 17px; }
+            .section { padding: 60px 0; }
+            .section-title { font-size: 31px; }
+            .actions-grid, .duo-grid { grid-template-columns: 1fr; }
+            .newsletter { padding: 40px 24px; }
+            .btn-doc { width: 100%; }
+            .footer .container { flex-direction: column; gap: 30px; }
+            .footer-col { flex: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="https://res.cloudinary.com/dgvymqch7/image/upload/v1786118560/WhatsApp_Image_2026-08-07_at_16.01.34_gdfkwv.jpg" alt="Femme Impact &amp; Droit - Logo" />
+                <span class="logo-text">Femme Impact <span>&amp;</span> Droit</span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="vosdroit.html">Vos droits</a></li>
+                <li><a href="actualites.html" class="active">Actualités</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <a href="contact.html" class="btn-contact-header">Faire un don</a>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <div class="badge-hero">Sur le terrain</div>
+                <h1>Actualités</h1>
+                <p>Femme Impact &amp; Droit a déployé ses actions en France, au Sénégal et en République démocratique du Congo, à travers des initiatives de terrain, des formations, des travaux de recherche et des rencontres institutionnelles. Une même ambition guide chacune de ces actions : rendre le droit accessible et faire des droits des femmes une réalité concrète.</p>
+            </div>
+        </section>
+
+        <!-- NOS ACTIONS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Nos actions</h2>
+                <div class="actions-grid">
+                    <article class="news-card">
+                        <img class="photo" src="https://res.cloudinary.com/dgvymqch7/image/upload/v1797112761/WhatsApp_Image_2026-12-12_at_21.53.47_dxsuze.jpg" alt="La Caravane du droit des femmes à Bukavu" />
+                        <div class="content">
+                            <h3>La Caravane du droit des femmes – Bukavu, RDC</h3>
+                            <p>À Bukavu, en République démocratique du Congo, FiD est allée à la rencontre des femmes directement sur leurs lieux d'activité, notamment dans les marchés, pour les sensibiliser à leurs droits et faciliter leur accès à l'information juridique.</p>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <img class="photo" src="https://res.cloudinary.com/dgvymqch7/image/upload/v1797112832/WhatsApp_Image_2026-12-12_at_21.55.46_hlyfa8.webp" alt="Atelier de formation juridique au Sénégal" />
+                        <div class="content">
+                            <h3>Ateliers de formation juridique – Sénégal</h3>
+                            <p>Des ateliers de formation ont été organisés au Sénégal afin de renforcer les connaissances des femmes sur leurs droits, les mécanismes de protection et les recours juridiques à leur disposition.</p>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <!-- Pour ajouter une photo, remplacer la ligne ci-dessous par : <img class="photo" src="LIEN" alt="Atelier en RDC" /> -->
+                        <div class="photo-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="content">
+                            <h3>Ateliers de formation juridique – RDC</h3>
+                            <p>En République démocratique du Congo, FiD a organisé des sessions de sensibilisation et de formation pour rendre le droit plus accessible aux femmes et renforcer leur capacité à faire valoir leurs droits.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECHERCHE -->
+        <section class="section white">
+            <div class="container">
+                <div class="feature">
+                    <div class="icon"><i class="fas fa-book-open"></i></div>
+                    <h2 class="section-title">Recherche sur la réforme du Code de la famille sénégalais</h2>
+                    <p>FiD a conduit un travail de recherche consacré à la nécessité de réformer le Code de la famille au Sénégal, donnant lieu à la rédaction d'un rapport destiné à alimenter la réflexion sur l'évolution du cadre juridique familial.</p>
+                    <a class="btn-doc" href="https://drive.google.com/file/d/1eAk-_-77YNk9Iv-XJdeidp5p2DU4_KP0/view?usp=drive_link" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf"></i> Lire le rapport
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISITES ET RENCONTRES -->
+        <section class="section">
+            <div class="container">
+                <div class="duo-grid">
+                    <article class="text-card">
+                        <i class="fas fa-landmark"></i>
+                        <h3>Visites de l'Assemblée nationale – France</h3>
+                        <p>FiD organise des visites de lieux emblématiques pour permettre aux femmes de découvrir les institutions de la République, d'échanger avec des représentants élus et de mieux comprendre le fonctionnement démocratique.</p>
+                    </article>
+                    <article class="text-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Rencontres et débats citoyens</h3>
+                        <p>Des rencontres et espaces de discussion ont été organisés autour des droits des femmes, de la citoyenneté et des enjeux juridiques et sociaux, afin de favoriser le dialogue et la participation citoyenne.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="newsletter">
+                    <div class="feature">
+                        <div class="icon" style="background:#fff;"><i class="fas fa-newspaper"></i></div>
+                        <h2 class="section-title">Newsletter FiD – Information et actualités juridiques</h2>
+                        <p>FiD développe une newsletter pour informer sa communauté des actualités juridiques, des évolutions législatives, des initiatives de l'association et des enjeux liés aux droits des femmes, en France et à l'international.</p>
+                        <a class="btn-doc" href="https://drive.google.com/file/d/15BZO90U9DTtEmMBZ9uVIyARRcfz6t6oO/view?usp=drive_link" target="_blank" rel="noopener">
+                            <i class="fas fa-file-alt"></i> Lire la newsletter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <h4>Femme Impact &amp; Droit</h4>
+                <p>Association loi 1901 – à but non lucratif.<br />Informer, accompagner, défendre les droits des femmes.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Nos territoires</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> France</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Sénégal</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Congo</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Suivez-nous</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/femme_impact_et_droit?igsh=M2FpaDB1azZzajJm" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> femmeimpactdroit@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +221 77 787 37 02</li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year"></span> Femme Impact &amp; Droit – Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function () {
+                header.classList.toggle('scrolled', window.pageYOffset > 10);
+            }, { passive: true });
+
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            hamburger.addEventListener('click', function () {
+                hamburger.classList.toggle('open');
+                navMenu.classList.toggle('open');
+            });
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>
