@@ -73,7 +73,7 @@
         }
 
         /* ============================================================
-           GESTION DES LANGUES (caché / affiché)
+           GESTION DES LANGUES
            ============================================================ */
         .lang-en {
             display: none;
@@ -91,7 +91,6 @@
             display: none;
         }
 
-        /* Pour les éléments en block (titres, paragraphes, etc.) on force le display block */
         .lang-fr-block,
         .lang-en-block {
             display: block;
@@ -104,7 +103,6 @@
             display: none;
         }
 
-        /* Cas particulier pour les boutons, liens, etc. on utilise inline-block */
         .lang-fr-ib,
         .lang-en-ib {
             display: inline-block;
@@ -143,6 +141,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
+            gap: 16px;
         }
 
         .logo {
@@ -174,19 +173,30 @@
             font-weight: 600;
         }
 
+        /* ============================================================
+           NAVIGATION DESKTOP (≥ 1280px)
+           ============================================================ */
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 40px;
+            gap: 24px;
             list-style: none;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        .nav-menu li {
+            flex-shrink: 0;
         }
 
         .nav-menu a {
-            font-size: 20px;
+            display: inline-block;
+            font-size: 17px;
             font-weight: 400;
             color: var(--text-secondary);
             transition: color 0.3s ease;
             position: relative;
+            white-space: nowrap;
         }
 
         .nav-menu a:hover {
@@ -235,7 +245,7 @@
         }
 
         .btn-lang {
-            background: transparent;
+            background: #fff;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-btn);
             padding: 10px 18px;
@@ -248,7 +258,6 @@
             align-items: center;
             gap: 8px;
             white-space: nowrap;
-            background: #fff;
         }
 
         .btn-lang:hover {
@@ -902,7 +911,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE
+           RESPONSIVE — TABLETTE (≤ 1024px)
            ============================================================ */
         @media (max-width: 1024px) {
             .hero .container {
@@ -963,20 +972,18 @@
             }
         }
 
-        @media (max-width: 768px) {
-            :root {
-                --header-height: 72px;
-            }
-
-            .container {
-                padding: 0 24px;
-            }
-
+        /* ============================================================
+           RESPONSIVE — NAVIGATION MOBILE (≤ 1279px)
+           Le hamburger apparaît ici, cohérent avec la grille desktop
+           ============================================================ */
+        @media (max-width: 1279px) {
             .nav-menu {
                 position: fixed;
                 top: var(--header-height);
                 left: 0;
                 width: 100%;
+                max-height: calc(100vh - var(--header-height));
+                overflow-y: auto;
                 background: #FCF9F8;
                 flex-direction: column;
                 gap: 16px;
@@ -999,6 +1006,23 @@
                 padding: 6px 0;
             }
 
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE — MOBILE (≤ 768px)
+           ============================================================ */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 72px;
+            }
+
+            .container {
+                padding: 0 24px;
+            }
+
             .btn-donate-header {
                 display: none;
             }
@@ -1006,10 +1030,6 @@
             .btn-lang {
                 padding: 8px 14px;
                 font-size: 14px;
-            }
-
-            .hamburger {
-                display: flex;
             }
 
             .header-actions {
@@ -1140,7 +1160,6 @@
                 gap: 30px;
             }
 
-            /* Modal responsive */
             .modal-card {
                 padding: 36px 24px 28px;
                 max-width: 100%;
@@ -1202,51 +1221,44 @@
                 <span class="logo-text">Femme Impact <span>&amp;</span> Droit</span>
             </a>
 
-    
-<ul class="nav-menu" id="navMenu">
-    <li>
-        <a href="index.html" class="active">
-            <span class="lang-fr">Accueil</span>
-            <span class="lang-en">Home</span>
-        </a>
-    </li>
-
-    <li>
-        <a href="vosdroit.html">
-            <span class="lang-fr">Vos droits</span>
-            <span class="lang-en">Your rights</span>
-        </a>
-    </li>
-
-    <li>
-        <a href="aide-juridique.html">
-            <span class="lang-fr">Aide juridique</span>
-            <span class="lang-en">Legal assistance</span>
-        </a>
-    </li>
-
-    <li>
-        <a href="actualites.html">
-            <span class="lang-fr">Actualités</span>
-            <span class="lang-en">News</span>
-        </a>
-    </li>
-
-    <li>
-        <a href="apropos.html">
-            <span class="lang-fr">À propos</span>
-            <span class="lang-en">About</span>
-        </a>
-    </li>
-
-    <li>
-        <a href="contact.html">
-            <span class="lang-fr">Contact</span>
-            <span class="lang-en">Contact</span>
-        </a>
-    </li>
-</ul>
-
+            <ul class="nav-menu" id="navMenu">
+                <li>
+                    <a href="index.html" class="active">
+                        <span class="lang-fr">Accueil</span>
+                        <span class="lang-en">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="vosdroit.html">
+                        <span class="lang-fr">Vos droits</span>
+                        <span class="lang-en">Your rights</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="aide-juridique.html">
+                        <span class="lang-fr">Aide juridique</span>
+                        <span class="lang-en">Legal assistance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="actualites.html">
+                        <span class="lang-fr">Actualités</span>
+                        <span class="lang-en">News</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="apropos.html">
+                        <span class="lang-fr">À propos</span>
+                        <span class="lang-en">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contact.html">
+                        <span class="lang-fr">Contact</span>
+                        <span class="lang-en">Contact</span>
+                    </a>
+                </li>
+            </ul>
 
             <div class="header-actions">
                 <button class="btn-donate-header">
@@ -1432,7 +1444,7 @@
                         peace and trust in institutions.
                     </span>
                 </p>
-                <a href="nosaction.html" class="btn-outline">
+                <a href="aide-juridique.html" class="btn-outline">
                     <span class="lang-fr">Découvrir nos actions</span>
                     <span class="lang-en">Discover our actions</span>
                     <i class="fas fa-arrow-right"></i>
@@ -1545,7 +1557,6 @@
                         <span class="lang-en">Exchange spaces for women to break isolation.</span>
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
@@ -1576,86 +1587,84 @@
         </div>
     </section>
 
-<!-- ============================================================
-FOOTER AVEC LIENS LÉGAUX COMPLETS
-============================================================ -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer-col">
-            <h4>Femme Impact &amp; Droit</h4>
-            <p>
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <h4>Femme Impact &amp; Droit</h4>
+                <p>
+                    <span class="lang-fr">
+                        Association loi 1901 – à but non lucratif.<br />
+                        Informer, accompagner, défendre les droits des femmes.
+                    </span>
+                    <span class="lang-en">
+                        Non‑profit association (French law 1901).<br />
+                        Inform, support, defend women's rights.
+                    </span>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>
+                    <span class="lang-fr">Nos territoires</span>
+                    <span class="lang-en">Our territories</span>
+                </h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> France</li>
+                    <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> Sénégal</li>
+                    <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> Congo</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>
+                    <span class="lang-fr">Suivez-nous</span>
+                    <span class="lang-en">Follow us</span>
+                </h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/femme_impact_et_droit?igsh=M2FpaDB1azZzajJm" target="_blank"><i class="fab fa-instagram" style="margin-right:8px;"></i> Instagram</a></li>
+                    <li><a href="https://www.instagram.com/femme_impact_et_droit?igsh=M2FpaDB1azZzajJm" target="_blank"><i class="fab fa-tiktok" style="margin-right:8px;"></i> TikTok</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in" style="margin-right:8px;"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>
+                    <span class="lang-fr">Contact</span>
+                    <span class="lang-en">Contact</span>
+                </h4>
+                <ul>
+                    <li><i class="fas fa-envelope" style="color:var(--secondary);width:20px;"></i> femmeimpactdroit@gmail.com</li>
+                    <li><i class="fas fa-phone" style="color:var(--secondary);width:20px;"></i> +221 77 787 37 02</li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
                 <span class="lang-fr">
-                    Association loi 1901 – à but non lucratif.<br />
-                    Informer, accompagner, défendre les droits des femmes.
+                    &copy; <span id="year"></span> Femme Impact &amp; Droit – Tous droits réservés.
                 </span>
                 <span class="lang-en">
-                    Non‑profit association (French law 1901).<br />
-                    Inform, support, defend women's rights.
+                    &copy; <span id="year2"></span> Femme Impact &amp; Droit – All rights reserved.
                 </span>
-            </p>
-        </div>
-        <div class="footer-col">
-            <h4>
-                <span class="lang-fr">Nos territoires</span>
-                <span class="lang-en">Our territories</span>
-            </h4>
-            <ul>
-                <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> France</li>
-                <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> Sénégal</li>
-                <li><i class="fas fa-map-marker-alt" style="color:var(--secondary);width:20px;"></i> Congo</li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>
-                <span class="lang-fr">Suivez-nous</span>
-                <span class="lang-en">Follow us</span>
-            </h4>
-            <ul>
-                <li><a href="https://www.instagram.com/femme_impact_et_droit?igsh=M2FpaDB1azZzajJm" target="_blank"><i class="fab fa-instagram" style="margin-right:8px;"></i> Instagram</a></li>
-                <li><a href="https://www.instagram.com/femme_impact_et_droit?igsh=M2FpaDB1azZzajJm" target="_blank"><i class="fab fa-tiktok" style="margin-right:8px;"></i> TikTok</a></li>
-                <li><a href="#"><i class="fab fa-linkedin-in" style="margin-right:8px;"></i> LinkedIn</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>
-                <span class="lang-fr">Contact</span>
-                <span class="lang-en">Contact</span>
-            </h4>
-            <ul>
-                <li><i class="fas fa-envelope" style="color:var(--secondary);width:20px;"></i> femmeimpactdroit@gmail.com</li>
-                <li><i class="fas fa-phone" style="color:var(--secondary);width:20px;"></i> +221 77 787 37 02</li>
-            </ul>
-        </div>
-
-        <!-- Footer bottom avec liens légaux complets -->
-        <div class="footer-bottom">
-            <span class="lang-fr">
-                &copy; <span id="year"></span> Femme Impact &amp; Droit – Tous droits réservés.
-            </span>
-            <span class="lang-en">
-                &copy; <span id="year2"></span> Femme Impact &amp; Droit – All rights reserved.
-            </span>
-            <br style="display: none;" class="mobile-break" />
-            <span class="legal-links">
-                <span class="lang-fr">
-                    <a href="mentions.html">Mentions légales</a>
-                    &nbsp;·&nbsp;
-                    <a href="cgu.html">CGU</a>
-                    &nbsp;·&nbsp;
-                    <a href="confidentialite.html">Politique de confidentialité</a>
+                <br style="display: none;" class="mobile-break" />
+                <span class="legal-links">
+                    <span class="lang-fr">
+                        <a href="mentions.html">Mentions légales</a>
+                        &nbsp;·&nbsp;
+                        <a href="cgu.html">CGU</a>
+                        &nbsp;·&nbsp;
+                        <a href="confidentialite.html">Politique de confidentialité</a>
+                    </span>
+                    <span class="lang-en">
+                        <a href="mentions.html">Legal notices</a>
+                        &nbsp;·&nbsp;
+                        <a href="cgu.html">Terms of Use</a>
+                        &nbsp;·&nbsp;
+                        <a href="confidentialite.html">Privacy Policy</a>
+                    </span>
                 </span>
-                <span class="lang-en">
-                    <a href="mentions.html">Legal notices</a>
-                    &nbsp;·&nbsp;
-                    <a href="cgu.html">Terms of Use</a>
-                    &nbsp;·&nbsp;
-                    <a href="confidentialite.html">Privacy Policy</a>
-                </span>
-            </span>
+            </div>
         </div>
-    </div>
-</footer>
-
+    </footer>
 
     <!-- ============================================================
     JAVASCRIPT
@@ -1732,32 +1741,26 @@ FOOTER AVEC LIENS LÉGAUX COMPLETS
             const laterLink = document.getElementById('modalLater');
             const neverLink = document.getElementById('modalNever');
 
-            // Clé localStorage pour "ne plus afficher"
             const DONT_SHOW_KEY = 'femmeImpact_dontShowDonationModal';
 
-            // Fonction pour fermer le modal
             function closeModal() {
                 modal.classList.remove('active');
             }
 
-            // Fonction pour afficher le modal (si autorisé)
             function showModal() {
                 const dontShow = localStorage.getItem(DONT_SHOW_KEY);
                 if (dontShow === 'true') return;
                 modal.classList.add('active');
             }
 
-            // Fermeture : bouton ×
             closeBtn.addEventListener('click', closeModal);
 
-            // Fermeture : clic sur l'overlay
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) {
                     closeModal();
                 }
             });
 
-            // Bouton "Faire un don"
             donateBtn.addEventListener('click', function() {
                 const message = currentLang === 'fr' ?
                     '🔹 Redirection vers la page de donation (simulation). Merci pour votre soutien !' :
@@ -1766,21 +1769,17 @@ FOOTER AVEC LIENS LÉGAUX COMPLETS
                 closeModal();
             });
 
-            // "Plus tard" → ferme simplement
             laterLink.addEventListener('click', function(e) {
                 e.preventDefault();
                 closeModal();
             });
 
-            // "Ne plus afficher" → stocke la préférence et ferme
             neverLink.addEventListener('click', function(e) {
                 e.preventDefault();
                 localStorage.setItem(DONT_SHOW_KEY, 'true');
                 closeModal();
             });
 
-            // ---------- Déclenchement après 5 secondes ----------
-            // On attend que le DOM soit chargé + 5s
             setTimeout(showModal, 5000);
 
             // ---------- Bouton "Faire un don" du header ----------
@@ -1796,7 +1795,7 @@ FOOTER AVEC LIENS LÉGAUX COMPLETS
             document.getElementById('year').textContent = year;
             document.getElementById('year2').textContent = year;
 
-            console.log('✅ Page Accueil – Femme Impact & Droit (avec modal don après 5s)');
+            console.log('✅ Page Accueil – Femme Impact & Droit (nav corrigé)');
         })();
     </script>
 
