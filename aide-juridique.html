@@ -71,9 +71,47 @@
             padding: 0 32px;
         }
 
-        /* Gestion des langues (pour le footer) */
-        .lang-en { display: none; }
-        .lang-fr { display: inline; }
+        /* ============================================================
+           GESTION DES LANGUES
+           ============================================================ */
+        .lang-en {
+            display: none;
+        }
+
+        .lang-fr {
+            display: inline;
+        }
+
+        body.lang-active .lang-en {
+            display: inline;
+        }
+
+        body.lang-active .lang-fr {
+            display: none;
+        }
+
+        .lang-fr-block,
+        .lang-en-block {
+            display: block;
+        }
+
+        body.lang-active .lang-en-block {
+            display: block;
+        }
+        body.lang-active .lang-fr-block {
+            display: none;
+        }
+
+        .lang-fr-ib,
+        .lang-en-ib {
+            display: inline-block;
+        }
+        body.lang-active .lang-en-ib {
+            display: inline-block;
+        }
+        body.lang-active .lang-fr-ib {
+            display: none;
+        }
 
         /* ============================================================
            HEADER FIXE
@@ -102,6 +140,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
+            gap: 16px;
         }
 
         .logo {
@@ -133,19 +172,30 @@
             font-weight: 600;
         }
 
+        /* ============================================================
+           NAVIGATION DESKTOP (≥ 1280px)
+           ============================================================ */
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 40px;
+            gap: 24px;
             list-style: none;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        .nav-menu li {
+            flex-shrink: 0;
         }
 
         .nav-menu a {
-            font-size: 20px;
+            display: inline-block;
+            font-size: 17px;
             font-weight: 400;
             color: var(--text-secondary);
             transition: color 0.3s ease;
             position: relative;
+            white-space: nowrap;
         }
 
         .nav-menu a:hover {
@@ -168,7 +218,14 @@
             border-radius: 2px;
         }
 
-        .btn-contact-header {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-donate-header {
             background: var(--primary);
             color: #fff;
             padding: 14px 32px;
@@ -178,15 +235,44 @@
             border: none;
             cursor: pointer;
             transition: background 0.3s ease, transform 0.2s ease;
-            flex-shrink: 0;
             white-space: nowrap;
-            display: inline-block;
         }
 
-        .btn-contact-header:hover {
+        .btn-donate-header:hover {
             background: var(--primary-hover);
             transform: scale(1.02);
-            color: #fff;
+        }
+
+        .btn-lang {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-btn);
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-lang:hover {
+            border-color: var(--secondary);
+            color: var(--text-primary);
+            background: var(--bg-main);
+        }
+
+        .btn-lang i {
+            font-size: 16px;
+            color: var(--secondary);
+        }
+
+        .btn-lang .lang-indicator {
+            font-weight: 700;
+            color: var(--primary);
         }
 
         .hamburger {
@@ -740,7 +826,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE
+           RESPONSIVE — TABLETTE (≤ 1024px)
            ============================================================ */
         @media (max-width: 1024px) {
             .page-header h1 { font-size: 42px; }
@@ -749,16 +835,17 @@
             .domain-grid { grid-template-columns: 1fr; }
         }
 
-        @media (max-width: 768px) {
-            :root { --header-height: 72px; }
-
-            .container { padding: 0 24px; }
-
+        /* ============================================================
+           RESPONSIVE — NAVIGATION MOBILE (≤ 1279px)
+           ============================================================ */
+        @media (max-width: 1279px) {
             .nav-menu {
                 position: fixed;
                 top: var(--header-height);
                 left: 0;
                 width: 100%;
+                max-height: calc(100vh - var(--header-height));
+                overflow-y: auto;
                 background: #FCF9F8;
                 flex-direction: column;
                 gap: 16px;
@@ -771,7 +858,9 @@
                 z-index: 999;
             }
 
-            .nav-menu.open { transform: translateY(0); }
+            .nav-menu.open {
+                transform: translateY(0);
+            }
 
             .nav-menu a {
                 font-size: 20px;
@@ -779,8 +868,27 @@
                 padding: 6px 0;
             }
 
-            .btn-contact-header { display: none; }
-            .hamburger { display: flex; }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE — MOBILE (≤ 768px)
+           ============================================================ */
+        @media (max-width: 768px) {
+            :root { --header-height: 72px; }
+
+            .container { padding: 0 24px; }
+
+            .btn-donate-header { display: none; }
+
+            .btn-lang {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+
+            .header-actions { gap: 8px; }
 
             .logo-text { font-size: 18px; }
             .logo img { width: 44px; height: 44px; }
@@ -836,25 +944,62 @@
                 <span class="logo-text">Femme Impact <span>&amp;</span> Droit</span>
             </a>
 
+            <ul class="nav-menu" id="navMenu">
+                <li>
+                    <a href="index.html">
+                        <span class="lang-fr">Accueil</span>
+                        <span class="lang-en">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="vosdroit.html">
+                        <span class="lang-fr">Vos droits</span>
+                        <span class="lang-en">Your rights</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="aide-juridique.html" class="active">
+                        <span class="lang-fr">Aide juridique</span>
+                        <span class="lang-en">Legal assistance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="actualites.html">
+                        <span class="lang-fr">Actualités</span>
+                        <span class="lang-en">News</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="apropos.html">
+                        <span class="lang-fr">À propos</span>
+                        <span class="lang-en">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="contact.html">
+                        <span class="lang-fr">Contact</span>
+                        <span class="lang-en">Contact</span>
+                    </a>
+                </li>
+            </ul>
 
-<ul class="nav-menu" id="navMenu">
-    <li><a href="index.html" class="active">Accueil</a></li>
-    <li><a href="vosdroit.html">Vos droits</a></li>
-    <li><a href="aide-juridique.html">Aide juridique</a></li>
-    <li><a href="nosaction.html">Nos actions</a></li>
-    <li><a href="actualites.html">Actualités</a></li>
-    <li><a href="apropos.html">À propos</a></li>
-    <li><a href="contact.html">Contact</a></li>
-</ul>
+            <div class="header-actions">
+                <button class="btn-donate-header">
+                    <span class="lang-fr">Faire un don</span>
+                    <span class="lang-en">Donate</span>
+                </button>
 
+                <button class="btn-lang" id="langToggle" aria-label="Changer la langue / Switch language">
+                    <i class="fas fa-globe"></i>
+                    <span class="lang-indicator" id="langIndicator">FR</span>
+                </button>
 
-            <a href="contact.html" class="btn-contact-header">Faire un don</a>
-
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -1266,7 +1411,7 @@
                 <span class="lang-en">
                     &copy; <span id="year2"></span> Femme Impact &amp; Droit – All rights reserved.
                 </span>
-                <br />
+                <br style="display: none;" class="mobile-break" />
                 <span class="legal-links">
                     <span class="lang-fr">
                         <a href="mentions.html">Mentions légales</a>
@@ -1320,12 +1465,58 @@
                 });
             });
 
-            // --- Année dynamique ---
+            // --- Langue ---
+            const langToggle = document.getElementById('langToggle');
+            const langIndicator = document.getElementById('langIndicator');
+            let currentLang = 'fr';
+
+            function setLanguage(lang) {
+                const body = document.body;
+                if (lang === 'en') {
+                    body.classList.add('lang-active');
+                    langIndicator.textContent = 'EN';
+                } else {
+                    body.classList.remove('lang-active');
+                    langIndicator.textContent = 'FR';
+                }
+                currentLang = lang;
+                localStorage.setItem('preferredLang', lang);
+            }
+
+            const savedLang = localStorage.getItem('preferredLang');
+            if (savedLang === 'en' || savedLang === 'fr') {
+                setLanguage(savedLang);
+            } else {
+                const browserLang = navigator.language || navigator.languages[0];
+                if (browserLang && browserLang.startsWith('en')) {
+                    setLanguage('en');
+                } else {
+                    setLanguage('fr');
+                }
+            }
+
+            langToggle.addEventListener('click', function() {
+                const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                setLanguage(nextLang);
+            });
+
+            // --- Bouton "Faire un don" (header) ---
+            const donateHeaderBtn = document.querySelector('.btn-donate-header');
+            if (donateHeaderBtn) {
+                donateHeaderBtn.addEventListener('click', function() {
+                    const msg = currentLang === 'fr' ?
+                        '🔹 Redirection vers la page de donation (simulation).' :
+                        '🔹 Redirecting to donation page (simulation).';
+                    alert(msg);
+                });
+            }
+
+            // --- Année dynamique dans le footer ---
             const year = new Date().getFullYear();
             document.getElementById('year').textContent = year;
             document.getElementById('year2').textContent = year;
 
-            console.log('✅ Page Permanence juridique chargée – Formulaire connecté à Web3Forms.');
+            console.log('✅ Page Permanence juridique — header unifié + langues actives.');
         })();
     </script>
 
